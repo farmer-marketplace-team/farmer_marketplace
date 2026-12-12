@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart - FarmConnect</title>
+    <link rel="stylesheet" href="customer.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>FarmConnect</h1>
+        <nav>
+            <a href="products.html">Products</a>
+            <a href="cart.html">My Cart</a>
+            <a href="../index.html">Home</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>My Shopping Cart</h2>
+
+        <div id="cartItems"></div>
+
+        <div id="cartSummary" class="cart-summary">
+            <h3>Order Summary</h3>
+            <p>Total Items: <span id="totalItems">0</span></p>
+            <h3>Total Amount: ₹<span id="totalAmount">0</span></h3>
+            <button onclick="proceedToCheckout()">Proceed to Checkout</button>
+        </div>
+
+        <a href="products.html">← Continue Shopping</a>
+    </main>
+
+    <script src="cart.js"></script>
+</body>
+</html>
