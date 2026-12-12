@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | FarmConnect</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .product-form-container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .product-form-container h1 {
+            color: #477a38;
+            margin-bottom: 10px;
+        }
+
+        .product-form {
+            margin-top: 25px;
+        }
+
+        .product-form label {
+            display: block;
+            margin: 15px 0 6px;
+            font-weight: 600;
+        }
+
+        .product-form input,
+        .product-form select,
+        .product-form textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        .product-form textarea {
+            resize: vertical;
+        }
+
+        .product-form button {
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #477a38;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .product-form button:hover {
+            background: #345d2a;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #477a38;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="product-form-container">
+        <h1>Add New Product</h1>
+        <p>Enter the details of the agricultural product you want to sell.</p>
+
+        <form class="product-form" id="productForm">
+
+            <label for="productName">Product Name</label>
+            <input type="text" id="productName" required
+                   placeholder="Example: Fresh Tomatoes">
+
+            <label for="category">Category</label>
+            <select id="category" required>
+                <option value="">Select category</option>
+                <option value="Vegetables">Vegetables</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Grains">Grains</option>
+                <option value="Spices">Spices</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="quantity">Available Quantity (kg)</label>
+            <input type="number" id="quantity" min="1" required
+                   placeholder="Enter quantity">
+
+            <label for="price">Price per kg (₹)</label>
+            <input type="number" id="price" min="1" step="0.01" required
+                   placeholder="Enter price">
+
+            <label for="description">Product Description</label>
+            <textarea id="description" rows="4" required
+                      placeholder="Describe your product"></textarea>
+
+            <button type="submit">Add Product</button>
+        </form>
+
+        <a class="back-link" href="dashboard.html">← Back to Dashboard</a>
+    </main>
+
+    <script>
+        document.getElementById("productForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const product = {
+                id: Date.now(),
+                name: document.getElementById("productName").value.trim(),
+                category: document.getElementById("category").value,
+                quantity: Number(document.getElementById("quantity").value),
+                price: Number(document.getElementById("price").value),
+                description: document.getElementById("description").value.trim()
+            };
+
+            const products = JSON.parse(localStorage.getItem("farmerProducts")) || [];
+
+            products.push(product);
+
+            localStorage.setItem("farmerProducts", JSON.stringify(products));
+
+            alert("Product added successfully!");
+
+            window.location.href = "my-products.html";
+        });
+    </script>
+
+</body>
+</html>
